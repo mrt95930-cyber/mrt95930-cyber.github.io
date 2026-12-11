@@ -1,0 +1,16 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>ClipFabrik – Verbindung</title><link rel="stylesheet" href="_stil.css"></head><body>
+<h1>Verbindung mit TikTok</h1>
+<div id="aus" class="box">Keine Daten übergeben.</div>
+<p><small>Diese Seite sendet nichts weiter: Der Code wird nur hier angezeigt und verschwindet beim Schließen.
+This page does not send anything anywhere; the code is only shown here.</small></p>
+<script>
+const p=new URLSearchParams(location.search),c=p.get("code"),e=p.get("error"),aus=document.getElementById("aus");
+const t=s=>document.createTextNode(s);
+if(c){aus.innerHTML="<p><b>Fertig!</b> Kopiere diesen Code und gib ihn sofort in der ClipFabrik ein (er gilt nur kurze Zeit):</p>";
+  const k=document.createElement("code");k.textContent=c;aus.appendChild(k);
+  const b=document.createElement("button");b.textContent="Code kopieren";b.style.marginTop="12px";
+  b.onclick=()=>navigator.clipboard.writeText(c).then(()=>b.textContent="Kopiert ✓");aus.appendChild(b);
+  history.replaceState(null,"",location.pathname);}
+else if(e){aus.textContent="";aus.appendChild(t("TikTok meldet: "+e+" – "+(p.get("error_description")||"")));}
+</script></body></html>
